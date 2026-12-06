@@ -172,7 +172,7 @@ h2 em { color: var(--dim); font: italic .54em Georgia,serif; letter-spacing: nor
 .filters button:hover { color: var(--ink); background: #262824; }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .project-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(17px,2vw,29px); border: 1px solid #49413a; border-radius: 3px; background: #1c1b19e8; }
-.project-card.research { background: #25221feb; border-top: 2px solid #a86049; }
+.project-card.research { grid-column: 1 / -1; background: #25221feb; border-top: 2px solid #a86049; }
 .project-card header { flex-wrap: wrap; row-gap: 2px; color: var(--dim); font-size: .82rem; }
 .project-card.research header span { color: #efa88c; }
 .project-card small { font: .78rem var(--mono); }
