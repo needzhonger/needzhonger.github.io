@@ -195,6 +195,96 @@ h2 em { color: var(--dim); font: italic .54em Georgia,serif; letter-spacing: nor
 .about dd p { color: var(--muted); margin: 4px 0; }
 .site-footer .wrap { padding-block: 18px; color: var(--dim); font-size: .83rem; }
 .site-footer span { font-family: var(--mono); }
+.music-player {
+  position: fixed;
+  z-index: 4;
+  right: max(env(safe-area-inset-right), clamp(12px, 1.8vw, 28px));
+  bottom: calc(env(safe-area-inset-bottom) + clamp(10px, 1.8vw, 24px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 13.3rem;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid #665044;
+  border-radius: 32px 9px 9px 32px;
+  background: linear-gradient(110deg, #352b25, #24211f 62%);
+  box-shadow: 0 3px 12px #120f0d42;
+}
+.music-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: #f4dfc8;
+  background: transparent;
+}
+.music-disc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #9a7258;
+  background:
+    radial-gradient(circle, #47352a 0 29%, transparent 31%),
+    repeating-radial-gradient(circle, transparent 0 2px, #e6be9852 2.5px, transparent 3.5px),
+    conic-gradient(from 30deg, #3e342e, #9d7458 18%, #40342d 37%, #332c27 58%, #82614e 76%, #3e342e);
+}
+.music-toggle::after {
+  content: "";
+  position: absolute;
+  margin-left: 2px;
+  border: solid transparent;
+  border-width: 4px 0 4px 7px;
+  border-left-color: currentColor;
+}
+.music-player[data-playing] .music-toggle::after {
+  width: 7px;
+  height: 9px;
+  margin-left: 0;
+  border: solid currentColor;
+  border-width: 0 2px;
+}
+.music-toggle:hover .music-disc { border-color: #e3b38e; }
+@media (prefers-reduced-motion: no-preference) {
+  .music-player[data-playing] .music-disc { animation: record-turn 12s linear infinite; }
+  @keyframes record-turn { to { transform: rotate(1turn); } }
+}
+.music-track { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 7px; }
+.music-heading { grid-column: 1 / -1; display: flex; align-items: center; }
+.music-title { margin-right: auto; font: 1rem/1.2 var(--serif); color: #f1dfcc; }
+.music-skip { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #c6a78e; font: 1.3rem/1 var(--sans); }
+.music-skip:hover, .music-skip:focus-visible { color: var(--ink); background: #44352d; }
+.music-clock { color: #c2ad9c; font: .68rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.music-seek {
+  width: 100%;
+  height: 24px;
+  display: block;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  --rail: linear-gradient(to right, #dfab83 var(--played, 0%), #68594d var(--played, 0%));
+}
+.music-seek:disabled { cursor: default; }
+.music-seek::-webkit-slider-runnable-track { height: 2px; background: var(--rail); }
+.music-seek::-moz-range-track { height: 2px; background: var(--rail); }
+.music-seek::-webkit-slider-thumb { appearance: none; width: 6px; height: 6px; margin-top: -2px; border-radius: 50%; background: #d4ab89; }
+.music-seek::-moz-range-thumb { width: 6px; height: 6px; border: 0; border-radius: 50%; background: #d4ab89; }
+.music-seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.music-error { grid-column: 1 / -1; color: #efb398; font-size: .69rem; line-height: 1.4; padding-block: 4px; }
+.music-player + .site-footer .wrap { padding-inline-end: 13.3rem; }
+@media (max-width: 720px) {
+  .music-player { width: 12.6rem; }
+  .music-player + .site-footer .wrap { padding-inline-end: 0; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+@media (forced-colors: active) {
+  .music-toggle::after { forced-color-adjust: none; color: ButtonText; }
+  .music-seek { appearance: auto; }
+}
+@media print { .music-player { display: none; } .music-player + .site-footer .wrap { padding: 18px 0; } }
 .profile-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 .profile {
   flex: 1;

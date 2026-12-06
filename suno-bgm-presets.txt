@@ -1,0 +1,67 @@
+Zizhong Yang 个人主页 · Suno 纯音乐生成参数
+
+五首都从文字生成。打开 Instrumental（纯音乐），Lyrics 留空。把每首的 Styles 和 Exclude 分别粘贴到同名输入框，再填写曲名、调整滑杆。Song Title 给出英文名，每节标题是对应的中文名。
+
+Style Influence 是界面上有时简称为 Style 的风格贴合度。Audio Influence 用于参考音频，这五首均留空。Variety 设为 Off 时会保留写好的风格提示词。下列数值是为本主页设计的起始值。
+
+
+01　灯丝
+首页主视觉。三个钢琴音勾出一条上扬的线，随后只留下弦的余振；点开播放器的第一拍就能听到它。
+
+Song Title = Filament
+Styles = Instrumental electroacoustic miniature, 68 BPM, D major. Open on three softly struck felt-piano notes, D–A–E, with room to hear each hammer release. A muted vibraphone occasionally catches the last note an octave below. Let a warm analog pad appear only in the gaps. Intimate and unhurried, even dynamics. Return to the bare piano figure in the last four bars for a gentle loop.
+Exclude = vocals, humming, choir, drum kit, sparkling chimes, cinematic swells, final crash
+Weirdness = 24%
+Style Influence = 85%
+Variety = Off（0）
+
+
+02　路点
+智能体与空间规划。想象智能体在网格里试了几条路线，低音始终标记原点，上层每次只改变一个落点。
+
+Song Title = Waypoints
+Styles = Minimal instrumental electronica, 82 BPM, straight 4/4. A rounded analog bass plays the same two notes every bar. Give a muted synth pluck four possible notes and move one attack by an eighth note on each repeat. A dry woodblock marks every other bar. Keep the stereo movement narrow and the treble soft. After sixteen bars, bring the pluck back to its original pattern over the same bass pulse.
+Exclude = vocals, vocal chops, arcade bleeps, glitch bursts, EDM drops, heavy kick, fast hi-hats
+Weirdness = 40%
+Style Influence = 80%
+Variety = Off（0）
+
+
+03　落步
+人体动作与机器人。大提琴的重拍和中提琴稍晚的回应，像迈步时重心从一只脚交给另一只脚。
+
+Song Title = Footfall
+Styles = Instrumental chamber miniature in 6/8, around 60 dotted-quarter beats per minute. A softly plucked cello lands on the first beat. A viola answers on the second with a short bowed note that leans into the next bar. Let the two players trade roles halfway through while the lilting pulse stays clear. Warm close room sound, restrained dynamics. Bring back the opening cello pickup to turn the phrase around.
+Exclude = vocals, marching drums, footstep sound effects, orchestral stabs, soaring solo violin, trailer percussion
+Weirdness = 34%
+Style Influence = 83%
+Variety = Off（0）
+
+
+04　干刻
+艺术史一侧的曲子。干刻版画的线条边缘常有毛刺，这里用尼龙弦拨响时短促的摩擦声，给旋律留一点粗糙的边。
+
+Song Title = Drypoint
+Styles = Intimate instrumental nylon-string guitar solo, 66 BPM, gently paced 3/4. Fingerpick a low open D, then trace a spare two-note upper line over it. Alternate notes stopped close to the bridge with round thumb strokes over the sound hole. Keep a little fingertip texture and a small, dry room around the player. Let every fourth bar breathe. End on the open A string, ready for the opening D.
+Exclude = vocals, flamenco flourishes, strummed pop rhythm, guitar percussion, string orchestra, large hall reverb
+Weirdness = 29%
+Style Influence = 88%
+Variety = Off（0）
+
+
+05　夜读
+适合停下来读项目介绍。电钢琴每两小节才换一次和弦，低音提琴在空处接一句，整首维持深夜书桌边的音量。
+
+Song Title = Night Desk
+Styles = Instrumental late-night jazz duo, 72 BPM with a loose half-time feel. Mellow Rhodes electric piano voices open ninth chords in the middle register, changing harmony every two bars. An upright bass answers with a short descending phrase and then rests. Leave the beat implied. Use a close, clean recording with soft attacks and steady loudness. In the last bars the bass walks quietly back toward the opening chord.
+Exclude = vocals, spoken samples, saxophone lead, drum solos, vinyl crackle, rain effects, long fade-out
+Weirdness = 32%
+Style Influence = 78%
+Variety = Off（0）
+
+
+试听时可以直接把一首歌的末尾接回开头，听听交界处有没有突出的重音或太长的静默。五首都把回到开头的方式写进了 Styles，实际衔接以生成的音频为准。
+
+Suno 官方字段说明
+Creative Sliders　https://help.suno.com/en/articles/6141377
+v6 FAQ（Variety）　https://help.suno.com/en/articles/13924481
