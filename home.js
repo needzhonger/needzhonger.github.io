@@ -3,6 +3,13 @@ const filterButtons = filterGroup.querySelectorAll('button');
 const projects = document.querySelectorAll('[data-topic]');
 const status = document.querySelector('#filter-status');
 
+function announceProjectCount() {
+  const count = Array.from(projects).filter(project => !project.hidden).length;
+  status.textContent = document.documentElement.lang === 'zh'
+    ? `显示 ${count} 个项目。`
+    : `Showing ${count} ${count === 1 ? 'project' : 'projects'}.`;
+}
+
 filterGroup.hidden = false;
 filterGroup.addEventListener('click', event => {
   const selected = event.target.closest('[data-filter]');
@@ -10,12 +17,13 @@ filterGroup.addEventListener('click', event => {
   for (const button of filterButtons) {
     button.setAttribute('aria-pressed', String(button === selected));
   }
-  let visible = 0;
   for (const project of projects) {
     project.hidden = selected.dataset.filter !== 'all' && project.dataset.topic !== selected.dataset.filter;
-    if (!project.hidden) visible++;
   }
-  status.textContent = `显示 ${visible} 个项目。`;
+  announceProjectCount();
+});
+document.addEventListener('site-language-change', () => {
+  if (status.textContent) announceProjectCount();
 });
 
 function highlightLocation() {
